@@ -12,3 +12,6 @@ add_qt_test(test_dummy test_dummy.cpp)
 
 add_qt_test(test_configmanager test_configmanager.cpp
     ${CMAKE_SOURCE_DIR}/src/ConfigManager.cpp)
+
+add_qt_test(test_apiclient test_apiclient.cpp
+    ${CMAKE_SOURCE_DIR}/src/ApiClient.cpp)
