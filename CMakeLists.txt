@@ -10,6 +10,7 @@ find_package(Qt5 REQUIRED COMPONENTS Widgets Network Multimedia)
 
 add_executable(tinybookshelf
     src/main.cpp
+    src/ConfigManager.cpp
 )
 
 target_link_libraries(tinybookshelf PRIVATE

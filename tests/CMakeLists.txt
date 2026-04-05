@@ -9,3 +9,6 @@ macro(add_qt_test name)
 endmacro()
 
 add_qt_test(test_dummy test_dummy.cpp)
+
+add_qt_test(test_configmanager test_configmanager.cpp
+    ${CMAKE_SOURCE_DIR}/src/ConfigManager.cpp)
