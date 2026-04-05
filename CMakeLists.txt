@@ -22,6 +22,7 @@ add_executable(tinybookshelf
     src/PlayerBar.cpp
     src/ItemDetailView.cpp
     src/BookmarkDialog.cpp
+    src/MainWindow.cpp
 )
 
 target_link_libraries(tinybookshelf PRIVATE
