@@ -1,0 +1,11 @@
+find_package(Qt5 REQUIRED COMPONENTS Test)
+
+macro(add_qt_test name)
+    set(sources ${ARGN})
+    add_executable(${name} ${sources})
+    target_link_libraries(${name} PRIVATE Qt5::Test Qt5::Core Qt5::Network Qt5::Multimedia Qt5::Widgets)
+    target_include_directories(${name} PRIVATE ${CMAKE_SOURCE_DIR}/src)
+    add_test(NAME ${name} COMMAND ${name})
+endmacro()
+
+add_qt_test(test_dummy test_dummy.cpp)
