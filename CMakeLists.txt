@@ -18,6 +18,10 @@ add_executable(tinybookshelf
     src/CoverCache.cpp
     src/LibraryModel.cpp
     src/BookmarkManager.cpp
+    src/LibraryView.cpp
+    src/PlayerBar.cpp
+    src/ItemDetailView.cpp
+    src/BookmarkDialog.cpp
 )
 
 target_link_libraries(tinybookshelf PRIVATE
