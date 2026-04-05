@@ -15,3 +15,7 @@ add_qt_test(test_configmanager test_configmanager.cpp
 
 add_qt_test(test_apiclient test_apiclient.cpp
     ${CMAKE_SOURCE_DIR}/src/ApiClient.cpp)
+
+add_qt_test(test_audioengine test_audioengine.cpp
+    ${CMAKE_SOURCE_DIR}/src/AudioEngine.cpp
+    ${CMAKE_SOURCE_DIR}/src/ApiClient.cpp)
