@@ -12,6 +12,7 @@ add_executable(tinybookshelf
     src/main.cpp
     src/ConfigManager.cpp
     src/ApiClient.cpp
+    src/Theme.cpp
 )
 
 target_link_libraries(tinybookshelf PRIVATE
