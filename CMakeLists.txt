@@ -13,6 +13,11 @@ add_executable(tinybookshelf
     src/ConfigManager.cpp
     src/ApiClient.cpp
     src/Theme.cpp
+    src/AudioEngine.cpp
+    src/ProgressSync.cpp
+    src/CoverCache.cpp
+    src/LibraryModel.cpp
+    src/BookmarkManager.cpp
 )
 
 target_link_libraries(tinybookshelf PRIVATE

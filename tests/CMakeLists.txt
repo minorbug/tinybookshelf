@@ -19,3 +19,13 @@ add_qt_test(test_apiclient test_apiclient.cpp
 add_qt_test(test_audioengine test_audioengine.cpp
     ${CMAKE_SOURCE_DIR}/src/AudioEngine.cpp
     ${CMAKE_SOURCE_DIR}/src/ApiClient.cpp)
+
+add_qt_test(test_covercache test_covercache.cpp
+    ${CMAKE_SOURCE_DIR}/src/CoverCache.cpp)
+
+add_qt_test(test_librarymodel test_librarymodel.cpp
+    ${CMAKE_SOURCE_DIR}/src/LibraryModel.cpp
+    ${CMAKE_SOURCE_DIR}/src/ApiClient.cpp)
+
+add_qt_test(test_bookmarkmanager test_bookmarkmanager.cpp
+    ${CMAKE_SOURCE_DIR}/src/BookmarkManager.cpp)
