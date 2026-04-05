@@ -1,6 +1,7 @@
 #include "AudioEngine.h"
 #include <QUrl>
 #include <algorithm>
+#include <QDebug>
 
 AudioEngine::AudioEngine(QObject *parent, ApiClient *api)
     : QObject(parent)
@@ -89,6 +90,9 @@ void AudioEngine::loadSession(const PlaybackSession &session)
     m_currentTrackIndex = 0;
     m_lastChapterIndex = -1;
 
+    qDebug() << "loadSession: id=" << session.id << "duration=" << session.duration
+             << "tracks=" << session.audioTracks.size() << "currentTime=" << session.currentTime;
+
     if (session.audioTracks.isEmpty()) {
         emit errorOccurred("No audio tracks in session");
         return;
@@ -131,6 +135,9 @@ void AudioEngine::seekAbsolute(double absoluteTime)
         return;
 
     auto tp = trackForPosition(m_session.audioTracks, absoluteTime);
+    qDebug() << "seekAbsolute:" << absoluteTime << "-> track" << tp.trackIndex
+             << "offset" << tp.offset << "currentTrack" << m_currentTrackIndex
+             << "totalDuration" << m_session.duration;
     if (tp.trackIndex == m_currentTrackIndex) {
         m_player->setPosition(static_cast<qint64>(tp.offset * 1000));
     } else {

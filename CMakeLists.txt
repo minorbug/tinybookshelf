@@ -6,9 +6,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt5 REQUIRED COMPONENTS Widgets Network Multimedia)
+find_package(Qt5 REQUIRED COMPONENTS Widgets Network Multimedia Svg)
 
 add_executable(tinybookshelf
+    resources/resources.qrc
     src/main.cpp
     src/ConfigManager.cpp
     src/ApiClient.cpp
@@ -29,6 +30,7 @@ target_link_libraries(tinybookshelf PRIVATE
     Qt5::Widgets
     Qt5::Network
     Qt5::Multimedia
+    Qt5::Svg
 )
 
 enable_testing()

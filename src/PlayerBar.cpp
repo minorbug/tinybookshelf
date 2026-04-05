@@ -3,6 +3,7 @@
 #include "Theme.h"
 #include <QHBoxLayout>
 #include <QVBoxLayout>
+#include <QIcon>
 
 PlayerBar::PlayerBar(AudioEngine *engine, QWidget *parent)
     : QWidget(parent), m_engine(engine)
@@ -13,39 +14,50 @@ PlayerBar::PlayerBar(AudioEngine *engine, QWidget *parent)
     connect(engine, &AudioEngine::chapterChanged, this, &PlayerBar::onChapterChanged);
 }
 
+static QPushButton *iconButton(const QString &iconPath, int size, QWidget *parent)
+{
+    auto *btn = new QPushButton(parent);
+    btn->setIcon(QIcon(iconPath));
+    btn->setIconSize(QSize(size, size));
+    btn->setFixedSize(size + 8, size + 8);
+    btn->setFlat(true);
+    btn->setStyleSheet("QPushButton { border: none; background: transparent; }"
+                       "QPushButton:hover { background: #3d3d4d; border-radius: 4px; }");
+    return btn;
+}
+
 void PlayerBar::setupUi()
 {
-    setFixedHeight(40);
-    setStyleSheet(QString("background-color: %1;").arg(Theme::Surface));
+    setFixedHeight(64);
+    setStyleSheet(QString("background-color: %1; border-top: 1px solid %2;")
+                      .arg(Theme::Surface, Theme::SurfaceHover));
 
     auto *mainLayout = new QVBoxLayout(this);
-    mainLayout->setContentsMargins(8, 0, 8, 0);
-    mainLayout->setSpacing(0);
+    mainLayout->setContentsMargins(12, 4, 12, 6);
+    mainLayout->setSpacing(4);
 
+    // Top row: controls + slider + time
     auto *topRow = new QHBoxLayout;
-    topRow->setSpacing(4);
+    topRow->setSpacing(6);
 
-    m_prevBtn = new QPushButton(QString::fromUtf8("\u23EE"), this);
-    m_prevBtn->setFixedSize(20, 20);
-    m_prevBtn->setFlat(true);
-    m_prevBtn->setStyleSheet(QString("color: %1; border: none; font-size: 14px;").arg(Theme::TextPrimary));
+    m_prevBtn = iconButton(":/icons/backward", 20, this);
     connect(m_prevBtn, &QPushButton::clicked, m_engine, &AudioEngine::prevChapter);
 
-    m_playPauseBtn = new QPushButton(QString::fromUtf8("\u25B6"), this);
-    m_playPauseBtn->setFixedSize(28, 28);
+    m_playPauseBtn = iconButton(":/icons/play", 24, this);
     m_playPauseBtn->setStyleSheet(
-        QString("background-color: %1; color: %2; border: none; border-radius: 14px; font-size: 16px; font-weight: bold;")
-            .arg(Theme::Accent, Theme::Base));
+        QString("QPushButton { background-color: %1; border: none; border-radius: 16px; }"
+                "QPushButton:hover { background-color: #d4952e; }")
+            .arg(Theme::Accent));
+    m_playPauseBtn->setFixedSize(36, 36);
+    m_playPauseBtn->setIconSize(QSize(20, 20));
     connect(m_playPauseBtn, &QPushButton::clicked, m_engine, &AudioEngine::togglePlayPause);
 
-    m_nextBtn = new QPushButton(QString::fromUtf8("\u23ED"), this);
-    m_nextBtn->setFixedSize(20, 20);
-    m_nextBtn->setFlat(true);
-    m_nextBtn->setStyleSheet(QString("color: %1; border: none; font-size: 14px;").arg(Theme::TextPrimary));
+    m_nextBtn = iconButton(":/icons/forward", 20, this);
     connect(m_nextBtn, &QPushButton::clicked, m_engine, &AudioEngine::nextChapter);
 
     m_seekSlider = new QSlider(Qt::Horizontal, this);
     m_seekSlider->setRange(0, 1000);
+    m_seekSlider->setFixedHeight(20);
     connect(m_seekSlider, &QSlider::sliderPressed, this, [this]() { m_sliderDragging = true; });
     connect(m_seekSlider, &QSlider::sliderReleased, this, [this]() {
         m_sliderDragging = false;
@@ -54,36 +66,31 @@ void PlayerBar::setupUi()
         m_engine->seekAbsolute(target);
     });
 
-    m_chapterCountLabel = new QLabel(this);
-    m_chapterCountLabel->setStyleSheet(QString("color: %1; font-size: 10px;").arg(Theme::TextSecondary));
-
     m_timeLabel = new QLabel("0:00:00 / 0:00:00", this);
-    m_timeLabel->setStyleSheet(QString("color: %1; font-size: 10px; font-family: monospace;").arg(Theme::TextPrimary));
+    m_timeLabel->setStyleSheet(QString("color: %1; font-size: 11px; font-family: monospace;").arg(Theme::TextPrimary));
 
     topRow->addWidget(m_prevBtn);
     topRow->addWidget(m_playPauseBtn);
     topRow->addWidget(m_nextBtn);
     topRow->addSpacing(4);
     topRow->addWidget(m_seekSlider, 1);
-    topRow->addWidget(m_chapterCountLabel);
     topRow->addWidget(m_timeLabel);
 
+    // Bottom row: chapter info + bookmark
     auto *bottomRow = new QHBoxLayout;
-    bottomRow->setSpacing(4);
+    bottomRow->setSpacing(8);
+
+    m_chapterCountLabel = new QLabel(this);
+    m_chapterCountLabel->setStyleSheet(QString("color: %1; font-size: 11px;").arg(Theme::Accent));
 
     m_chapterLabel = new QLabel(this);
-    m_chapterLabel->setStyleSheet(QString("color: %1; font-size: 11px; font-weight: bold;").arg(Theme::TextPrimary));
+    m_chapterLabel->setStyleSheet(QString("color: %1; font-size: 11px;").arg(Theme::TextSecondary));
 
-    m_bookmarkBtn = new QPushButton(QString::fromUtf8("\u2606"), this);
-    m_bookmarkBtn->setFixedSize(20, 20);
-    m_bookmarkBtn->setFlat(true);
-    m_bookmarkBtn->setStyleSheet(QString("color: %1; border: none; font-size: 14px;").arg(Theme::TextSecondary));
-    connect(m_bookmarkBtn, &QPushButton::clicked, this, &PlayerBar::bookmarkRequested);
-
+    bottomRow->addWidget(m_chapterCountLabel);
     bottomRow->addWidget(m_chapterLabel, 1);
-    bottomRow->addWidget(m_bookmarkBtn);
 
     mainLayout->addLayout(topRow);
+    mainLayout->addSpacing(4);
     mainLayout->addLayout(bottomRow);
 }
 
@@ -98,7 +105,7 @@ void PlayerBar::onPositionChanged(double absoluteTime)
 
 void PlayerBar::onPlayingChanged(bool playing)
 {
-    m_playPauseBtn->setText(playing ? QString::fromUtf8("\u23F8") : QString::fromUtf8("\u25B6"));
+    m_playPauseBtn->setIcon(QIcon(playing ? ":/icons/pause" : ":/icons/play"));
 }
 
 void PlayerBar::onChapterChanged(int chapterIndex, const QString &title)

@@ -6,6 +6,7 @@
 #include <QComboBox>
 #include <QLineEdit>
 #include <QToolButton>
+#include <QPushButton>
 #include <QLabel>
 
 #include "ApiClient.h"
@@ -36,13 +37,11 @@ private slots:
     void onItemDetailReady(const ItemDetail &detail);
     void onPlayRequested(const QString &itemId, const QString &episodeId);
     void onPlaybackSessionReady(const PlaybackSession &session);
-    void onSearchReady(const SearchResults &results);
     void onCoverReady(const QString &itemId, const QByteArray &data);
     void onNetworkError(const QString &message);
     void onLibraryChanged(int index);
-    void onSearchTriggered();
+    void onSearchTextChanged(const QString &text);
     void onSearchCleared();
-    void onBookmarkRequested();
     void navigateBack();
 
 private:
@@ -60,7 +59,8 @@ private:
     CoverCache *m_coverCache;
 
     QToolBar *m_toolbar;
-    QToolButton *m_backBtn;
+    QPushButton *m_backBtn;
+    QAction *m_backAction;
     QComboBox *m_libraryCombo;
     QToolButton *m_searchBtn;
     QLineEdit *m_searchEdit;
@@ -76,4 +76,5 @@ private:
     int m_currentPage = 0;
     bool m_searchActive = false;
     QString m_currentPlayingItemId;
+    double m_pendingSeekPosition = -1;
 };

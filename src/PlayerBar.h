@@ -13,8 +13,6 @@ class PlayerBar : public QWidget
 public:
     explicit PlayerBar(AudioEngine *engine, QWidget *parent = nullptr);
     void setVisible(bool visible) override;
-signals:
-    void bookmarkRequested();
 public slots:
     void onPositionChanged(double absoluteTime);
     void onPlayingChanged(bool playing);
@@ -30,6 +28,5 @@ private:
     QLabel *m_timeLabel;
     QLabel *m_chapterLabel;
     QLabel *m_chapterCountLabel;
-    QPushButton *m_bookmarkBtn;
     bool m_sliderDragging = false;
 };

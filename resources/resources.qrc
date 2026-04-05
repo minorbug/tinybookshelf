@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file alias="play">icons/play.svg</file>
+        <file alias="pause">icons/pause.svg</file>
+        <file alias="backward">icons/backward.svg</file>
+        <file alias="forward">icons/forward.svg</file>
+        <file alias="search">icons/magnifying-glass.svg</file>
+        <file alias="close">icons/x-mark.svg</file>
+        <file alias="bookmark">icons/bookmark.svg</file>
+        <file alias="back">icons/chevron-left.svg</file>
+        <file alias="book">icons/book-open.svg</file>
+        <file alias="microphone">icons/microphone.svg</file>
+    </qresource>
+</RCC>

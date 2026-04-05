@@ -45,23 +45,46 @@ QHash<int, QByteArray> LibraryModel::roleNames() const
 
 void LibraryModel::setItems(const QVector<LibraryItem> &items)
 {
-    beginResetModel();
-    m_items = items;
-    endResetModel();
+    m_allItems = items;
+    applyFilter();
 }
 
 void LibraryModel::appendItems(const QVector<LibraryItem> &items)
 {
     if (items.isEmpty()) return;
-    beginInsertRows(QModelIndex(), m_items.size(), m_items.size() + items.size() - 1);
-    m_items.append(items);
-    endInsertRows();
+    m_allItems.append(items);
+    applyFilter();
 }
 
 void LibraryModel::clear()
 {
     beginResetModel();
+    m_allItems.clear();
     m_items.clear();
+    m_filter.clear();
+    endResetModel();
+}
+
+void LibraryModel::setFilter(const QString &query)
+{
+    m_filter = query.trimmed().toLower();
+    applyFilter();
+}
+
+void LibraryModel::applyFilter()
+{
+    beginResetModel();
+    if (m_filter.isEmpty()) {
+        m_items = m_allItems;
+    } else {
+        m_items.clear();
+        for (const auto &item : m_allItems) {
+            if (item.title.toLower().contains(m_filter)
+                || item.author.toLower().contains(m_filter)) {
+                m_items.append(item);
+            }
+        }
+    }
     endResetModel();
 }
 

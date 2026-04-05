@@ -24,9 +24,13 @@ public:
     void appendItems(const QVector<LibraryItem> &items);
     void clear();
     void setProgress(const QVector<MediaProgress> &progress);
+    void setFilter(const QString &query);
     QString itemIdAt(int row) const;
 
 private:
-    QVector<LibraryItem> m_items;
+    QVector<LibraryItem> m_allItems;
+    QVector<LibraryItem> m_items; // filtered view
+    QString m_filter;
+    void applyFilter();
     QHash<QString, MediaProgress> m_progress;
 };

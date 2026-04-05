@@ -2,7 +2,7 @@
 
 #include <QWidget>
 #include <QLabel>
-#include <QListWidget>
+#include <QTreeWidget>
 #include <QPushButton>
 #include "ApiClient.h"
 #include "CoverCache.h"
@@ -14,9 +14,12 @@ public:
     explicit ItemDetailView(CoverCache *cache, QWidget *parent = nullptr);
     void showItem(const ItemDetail &detail, const QVector<MediaProgress> &progress);
     void clear();
+    void filterList(const QString &query);
     QString currentItemId() const { return m_itemId; }
+    bool isPodcast() const { return m_mediaType == "podcast"; }
 signals:
     void playRequested(const QString &itemId, const QString &episodeId);
+    void playFromPositionRequested(const QString &itemId, double position);
     void chapterSeekRequested(double position);
 private:
     void setupUi();
@@ -33,5 +36,5 @@ private:
     QLabel *m_authorLabel;
     QLabel *m_metaLabel;
     QPushButton *m_playBtn;
-    QListWidget *m_listWidget;
+    QTreeWidget *m_listWidget;
 };

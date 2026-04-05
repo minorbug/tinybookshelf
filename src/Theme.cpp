@@ -12,10 +12,9 @@ QString Theme::globalStylesheet()
         QToolBar {
             background-color: %2;
             border: none;
-            spacing: 4px;
-            padding: 2px 4px;
-            min-height: 28px;
-            max-height: 32px;
+            border-bottom: 1px solid %3;
+            spacing: 8px;
+            padding: 6px 8px;
         }
 
         QToolBar QToolButton {
@@ -33,22 +32,35 @@ QString Theme::globalStylesheet()
         QComboBox {
             background-color: %2;
             color: %4;
-            border: 1px solid %5;
-            border-radius: 2px;
-            padding: 2px 8px;
-            min-height: 22px;
+            border: 1px solid %3;
+            border-radius: 4px;
+            padding: 6px 12px;
+            min-height: 32px;
+            font-size: 14px;
         }
 
         QComboBox::drop-down {
             border: none;
-            width: 20px;
+            width: 24px;
         }
 
         QComboBox QAbstractItemView {
             background-color: %2;
             color: %4;
             selection-background-color: %3;
-            border: 1px solid %5;
+            border: none;
+            padding: 8px;
+            outline: none;
+            font-size: 32px;
+        }
+
+        QComboBox QAbstractItemView::item {
+            padding: 16px 16px;
+            min-height: 48px;
+        }
+
+        QComboBox QAbstractItemView::item:hover {
+            background-color: %3;
         }
 
         QLineEdit {
