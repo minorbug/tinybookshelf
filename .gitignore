@@ -1,0 +1,11 @@
+build/
+*.o
+*.moc
+moc_*
+CMakeFiles/
+cmake_install.cmake
+CMakeCache.txt
+Makefile
+compile_commands.json
+.DS_Store
+config.ini
