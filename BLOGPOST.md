@@ -14,4 +14,4 @@ What it doesn't do: offline downloads, speed adjustment, e-reader mode, or anyth
 
 Built with C++17, Qt5 Widgets, QMediaPlayer (GStreamer backend on Linux), and CMake. Icons from [Heroicons](https://heroicons.com). Licensed GPLv3, same as the audiobookshelf project it talks to.
 
-Source: [github.com/mattbaker/tinybookshelf](https://github.com/mattbaker/tinybookshelf)
+Source: [github.com/minorbug/tinybookshelf](https://github.com/minorbug/tinybookshelf)
